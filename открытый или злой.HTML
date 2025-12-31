@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КСЕНИЯ СРОЧНО ПРОЧТИ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #000;
+            font-family: 'Arial', sans-serif;
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+            cursor: default;
+            transition: background 1s ease;
+        }
+        
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            display: none;
+        }
+        
+        .page.active {
+            display: flex;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* HALAMAN 1 - MARAH PALSU */
+        #page1 {
+            background: linear-gradient(45deg, #ff0000, #8b0000);
+        }
+        
+        .angry-emoji {
+            font-size: 80px;
+            margin-bottom: 30px;
+            animation: shake 0.5s infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.8));
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0); }
+            25% { transform: translateX(-10px) rotate(-5deg); }
+            75% { transform: translateX(10px) rotate(5deg); }
+        }
+        
+        .angry-text {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 #000;
+            line-height: 1.2;
+        }
+        
+        .angry-subtext {
+            font-size: 24px;
+            color: #ffcc00;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+        
+        /* HALAMAN 2 - KEJUTAN PRANK */
+        #page2 {
+            background: linear-gradient(45deg, #00008b, #0000ff);
+        }
+        
+        .surprise-emoji {
+            font-size: 100px;
+            margin-bottom: 30px;
+            animation: jump 1s infinite alternate;
+        }
+        
+        @keyframes jump {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+        
+        .prank-text {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #00ff00;
+            text-shadow: 2px 2px 0 #000;
+        }
+        
+        .prank-reveal {
+            font-size: 28px;
+            color: #ff9900;
+            margin-bottom: 30px;
+            max-width: 700px;
+            line-height: 1.4;
+        }
+        
+        /* HALAMAN 3 - UCAPAN TERIMA KASIH */
+        #page3 {
+            background: linear-gradient(45deg, #800080, #4b0082);
+        }
+        
+        .heart-emoji {
+            font-size: 90px;
+            margin-bottom: 30px;
+            animation: heartbeat 1s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .thank-text {
+            font-size: 32px;
+            margin-bottom: 25px;
+            max-width: 800px;
+            line-height: 1.5;
+        }
+        
+        .culture-emoji {
+            font-size: 60px;
+            margin: 30px 0;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        /* HALAMAN 4 - TAHUN BARU */
+        #page4 {
+            background: linear-gradient(45deg, #006400, #008000);
+        }
+        
+        .newyear-emoji {
+            font-size: 100px;
+            margin-bottom: 30px;
+            animation: spin 3s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .newyear-text {
+            font-size: 30px;
+            margin-bottom: 25px;
+            max-width: 750px;
+            line-height: 1.5;
+        }
+        
+        .wishes {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 3px solid gold;
+            max-width: 600px;
+        }
+        
+        /* HALAMAN 5 - PENUTUP */
+        #page5 {
+            background: linear-gradient(45deg, #000, #333);
+        }
+        
+        .final-emoji {
+            font-size: 120px;
+            margin-bottom: 30px;
+        }
+        
+        .final-text {
+            font-size: 28px;
+            margin-bottom: 25px;
+            max-width: 700px;
+            line-height: 1.5;
+            color: #ffd700;
+        }
+        
+        .signature {
+            font-size: 22px;
+            color: #ccc;
+            margin-top: 40px;
+            font-style: italic;
+        }
+        
+        /* TOMBOL */
+        .next-btn {
+            background: white;
+            color: black;
+            border: none;
+            padding: 18px 45px;
+            font-size: 20px;
+            margin-top: 40px;
+            cursor: pointer;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .next-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+        
+        #page1 .next-btn {
+            background: #000;
+            color: white;
+        }
+        
+        #page2 .next-btn {
+            background: #ff9900;
+            color: #000;
+        }
+        
+        #page3 .next-btn {
+            background: #ff00ff;
+            color: white;
+        }
+        
+        #page4 .next-btn {
+            background: gold;
+            color: #000;
+        }
+        
+        #page5 .next-btn {
+            background: #00ff00;
+            color: #000;
+        }
+        
+        /* EFEK TAMBAHAN */
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .date {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            z-index: 100;
+        }
+        
+        /* PARTIKEL */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* RESPONSIF */
+        @media (max-width: 768px) {
+            .angry-text { font-size: 28px; }
+            .angry-subtext { font-size: 18px; }
+            .prank-text { font-size: 26px; }
+            .prank-reveal { font-size: 20px; }
+            .thank-text { font-size: 22px; }
+            .newyear-text { font-size: 22px; }
+            .final-text { font-size: 20px; }
+            
+            .angry-emoji { font-size: 60px; }
+            .surprise-emoji { font-size: 70px; }
+            .heart-emoji { font-size: 70px; }
+            .newyear-emoji { font-size: 70px; }
+            .final-emoji { font-size: 80px; }
+            
+            .next-btn {
+                padding: 15px 30px;
+                font-size: 18px;
+            }
+            
+            .date {
+                top: 10px;
+                right: 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="date">31 декабря 2025</div>
+    
+    <!-- HALAMAN 1 - MARAH PALSU -->
+    <div class="page active" id="page1">
+        <div class="angry-emoji">😡</div>
+        <div class="angry-text">КСЕНИЯ! Я ТАК ЗАДОЛБАЛСЯ!</div>
+        <div class="angry-text">У МЕНЯ К ТЕБЕ СЕРЬЁЗНЫЙ ВОПРОС!</div>
+        <div class="angry-subtext">Почему ты была таким хорошим другом весь 2025 год?!</div>
+        <div class="angry-subtext">Как ты посмела быть таким крутым человеком?!</div>
+        <button class="next-btn" onclick="nextPage(1)">😠 ЧТО ПРОИЗОШЛО?</button>
+    </div>
+    
+    <!-- HALAMAN 2 - PRANK REVEAL -->
+    <div class="page" id="page2">
+        <div class="surprise-emoji">😜</div>
+        <div class="prank-text">ХА-ХА-ХА! ПРАНКУЛА! 🤪</div>
+        <div class="prank-reveal">Шучу, шучу! Всё нормально!</div>
+        <div class="prank-reveal">На самом деле я просто хотел привлечь твоё внимание!</div>
+        <div class="prank-reveal floating">Потому что у меня есть кое-что важное сказать...</div>
+        <div class="culture-emoji">
+            <span>🇷🇺</span>
+            <span>❤️</span>
+            <span>🇮🇩</span>
+        </div>
+        <button class="next-btn" onclick="nextPage(2)">😏 ЧТО ЖЕ ТАКОЕ?</button>
+    </div>
+    
+    <!-- HALAMAN 3 - UCAPAN TERIMA KASIH -->
+    <div class="page" id="page3">
+        <div class="heart-emoji">❤️</div>
+        <div class="thank-text">Ксюха, серьёзно...</div>
+        <div class="thank-text">Спасибо тебе за весь 2025 год.</div>
+        <div class="thank-text">Ты был(а) тем самым другом, на которого можно положиться.</div>
+        <div class="thank-text">Даже через тысячи километров, через разные часовые пояса.</div>
+        
+        <div class="culture-emoji">
+            <span>🏔️</span>
+            <span>🔄</span>
+            <span>🏝️</span>
+        </div>
+        
+        <div class="thank-text">Мне нравится, что мы можем говорить о разном.</div>
+        <div class="thank-text">Ты в России со снегом, я в Индонезии с пляжами.</div>
+        <div class="thank-text">Но когда мы общаемся, кажется будто мы где-то рядом.</div>
+        
+        <button class="next-btn" onclick="nextPage(3)">🎄 ПРОДОЛЖИТЬ</button>
+    </div>
+    
+    <!-- HALAMAN 4 - UCAPAN TAHUN BARU -->
+    <div class="page" id="page4">
+        <div class="newyear-emoji">🎉</div>
+        <div class="newyear-text">С наступающим 2026 годом!</div>
+        <div class="newyear-text">Пусть этот год принесёт тебе:</div>
+        
+        <div class="wishes">
+            <div style="font-size: 24px; margin-bottom: 15px;">✨ Мои пожелания для тебя ✨</div>
+            <div>⭐ Здоровья и энергии</div>
+            <div>⭐ Спокойствия в душе</div>
+            <div>⭐ Интересных встреч</div>
+            <div>⭐ И просто хороших дней</div>
+        </div>
+        
+        <div class="newyear-text">Надеюсь, в 2026 мы продолжим нашу дружбу.</div>
+        <div class="newyear-text">Будем общаться, смеяться, делиться новостями.</div>
+        
+        <div class="culture-emoji">
+            <span>🎇</span>
+            <span>🥂</span>
+            <span>🎁</span>
+        </div>
+        
+        <button class="next-btn" onclick="nextPage(4)">💫 ЗАВЕРШИТЬ</button>
+    </div>
+    
+    <!-- HALAMAN 5 - PENUTUP -->
+    <div class="page" id="page5">
+        <div class="final-emoji">🤝</div>
+        <div class="final-text">Спасибо, Ксения.</div>
+        <div class="final-text">За то, что ты есть.</div>
+        <div class="final-text">За нашу дружбу через страны и океаны.</div>
+        
+        <div class="culture-emoji">
+            <span>🇷🇺</span>
+            <span>🤗</span>
+            <span>🇮🇩</span>
+        </div>
+        
+        <div class="final-text">До скорых разговоров в 2026!</div>
+        <div class="final-text">Обещаю, больше не буду пугать такими "серьёзными" письмами 😄</div>
+        
+        <div class="signature">
+            Твой друг,<br>
+            Фаузан из Индонезии
+        </div>
+        
+        <button class="next-btn" onclick="nextPage(5)">🔄 НАЧАТЬ СНАЧАЛА</button>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 5;
+        
+        // Fungsi buat partikel
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            // Posisi random
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.top = Math.random() * 100 + 'vh';
+            
+            // Warna random berdasarkan halaman
+            const colors = [
+                '#ff0000', '#ff9900', '#ffff00', 
+                '#00ff00', '#00ffff', '#ff00ff'
+            ];
+            particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Ukuran random
+            const size = Math.random() * 3 + 1;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            
+            // Animasi
+            const duration = Math.random() * 3 + 2;
+            particle.style.animation = `float ${duration}s linear infinite`;
+            
+            document.body.appendChild(particle);
+            
+            // Hapus setelah beberapa saat
+            setTimeout(() => {
+                particle.remove();
+            }, duration * 1000);
+        }
+        
+        // Buat partikel terus menerus
+        setInterval(createParticle, 100);
+        
+        // Navigasi halaman
+        function nextPage(current) {
+            // Efek suara tombol
+            const audio = new Audio();
+            audio.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==';
+            audio.volume = 0.1;
+            audio.play().catch(() => {});
+            
+            // Sembunyikan halaman sekarang
+            document.getElementById('page' + currentPage).classList.remove('active');
+            
+            // Tentukan halaman berikutnya
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1; // Restart
+            }
+            
+            // Tampilkan halaman baru
+            setTimeout(() => {
+                document.getElementById('page' + currentPage).classList.add('active');
+                
+                // Scroll ke atas
+                window.scrollTo(0, 0);
+            }, 300);
+            
+            // Ganti background body berdasarkan halaman
+            const backgrounds = [
+                'linear-gradient(45deg, #ff0000, #8b0000)',
+                'linear-gradient(45deg, #00008b, #0000ff)',
+                'linear-gradient(45deg, #800080, #4b0082)',
+                'linear-gradient(45deg, #006400, #008000)',
+                'linear-gradient(45deg, #000, #333)'
+            ];
+            
+            document.body.style.background = backgrounds[currentPage - 1];
+        }
+        
+        // Efek hover tombol
+        document.querySelectorAll('.next-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.1)';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+        
+        // Efek klik di mana saja untuk partikel tambahan
+        document.body.addEventListener('click', function(e) {
+            if (e.target.className !== 'next-btn') {
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        const particle = document.createElement('div');
+                        particle.className = 'particle';
+                        particle.style.left = e.clientX + 'px';
+                        particle.style.top = e.clientY + 'px';
+                        particle.style.backgroundColor = '#ffffff';
+                        particle.style.width = '6px';
+                        particle.style.height = '6px';
+                        particle.style.boxShadow = '0 0 10px white';
+                        
+                        document.body.appendChild(particle);
+                        
+                        // Animasi meledak
+                        const angle = Math.random() * Math.PI * 2;
+                        const speed = 3 + Math.random() * 2;
+                        const dx = Math.cos(angle) * speed;
+                        const dy = Math.sin(angle) * speed;
+                        
+                        let x = e.clientX;
+                        let y = e.clientY;
+                        let opacity = 1;
+                        
+                        const animate = () => {
+                            x += dx;
+                            y += dy;
+                            opacity -= 0.02;
+                            
+                            particle.style.left = x + 'px';
+                            particle.style.top = y + 'px';
+                            particle.style.opacity = opacity;
+                            
+                            if (opacity > 0) {
+                                requestAnimationFrame(animate);
+                            } else {
+                                particle.remove();
+                            }
+                        };
+                        
+                        animate();
+                    }, i * 50);
+                }
+            }
+        });
+        
+        // Tambahkan event listener untuk partikel saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Buat beberapa partikel awal
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createParticle, i * 100);
+            }
+        });
+    </script>
+</body>
+</html>
